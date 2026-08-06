@@ -22,7 +22,7 @@ fi
 # Wait for the database and create it if it does not exist
 echo "Checking database connection..."
 DB_CREATED=0
-for i in 1 2 3 4 5; do
+for i in 1 2 3 4 5 6 7 8; do
     if php <<'PHP'
 <?php
 $opts = [];
@@ -42,7 +42,7 @@ PHP
         DB_CREATED=1
         break
     fi
-    echo "Database not ready yet, retrying in 10s (attempt $i/5)..."
+    echo "Database not ready yet, retrying in 10s (attempt $i/8)..."
     sleep 10
 done
 
